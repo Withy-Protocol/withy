@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withy mainnet setup</title>
+<style>
+body { margin: 0; background: #0a0e13; color: #f2f6f9; font: 17px/1.5 Geist, Helvetica, Arial, sans-serif; }
+main { max-width: 620px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 20px; }
+h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 500; }
+p { margin: 0; color: #b7c5d1; }
+.warn { padding: 14px 16px; border: 1px solid #6fc0ff; border-radius: 8px; color: #f2f6f9; font-weight: 500; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 8px 0; border-bottom: 1px solid #26323d; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+label { display: flex; gap: 12px; }
+input[type=checkbox] { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: #6fc0ff; }
+button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #6fc0ff; color: #0a0e13; font: inherit; font-weight: 600; align-self: flex-start; }
+button:disabled { opacity: .45; }
+#out { color: #f2f6f9; overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+<h1>Withy mainnet setup</h1>
+<p class="warn">Ini Robinhood Chain mainnet (chain ID 4663). Memakai uang asli, dan isi contract tidak bisa diubah setelah dipasang.</p>
+<table id="plan"></table>
+<label><input type="checkbox" id="yes"><span>Nama, isi, dan batas di atas sudah benar.</span></label>
+<button id="go" type="button" disabled>Connect dan deploy</button>
+<p id="out" role="status"></p>
+</main>
+<script src="mainnet.js"></script>
+<script>
+const CHAIN = '0x1237', KEY = 'withy:mainnet-deployment', P = window.WITHY_PLAN;
+const $ = (i) => document.getElementById(i), show = (t) => { $('out').textContent = t; };
+const row = (a, b) => { const r = $('plan').insertRow(); r.insertCell().textContent = a; r.insertCell().textContent = b; };
+const fresh = () => P && Date.now() - P.made < 2 * 3600e3;
+const earlier = () => localStorage.getItem(KEY);
+if (P) {
+  row('Nama token', `${P.name} (${P.symbol})`);
+  row('Batas', `${P.maxBaskets} basket, sekitar $${(P.maxBaskets * 100).toLocaleString('en-US')}`);
+  P.stocks.forEach((s, i) => row(`${s.symbol} ${s.weight}%`, `${(Number(P.units[i]) / 1e18).toFixed(6)} @ $${s.price.toFixed(2)}`));
+  row('Harga dibaca', new Date(P.made).toLocaleString('id-ID'));
+}
+const update = () => { $('go').disabled = !$('yes').checked || !fresh() || !!earlier(); };
+$('yes').onchange = update; update();
+if (earlier()) show(`Deploy sudah pernah dikirim dari browser ini. Jangan kirim lagi. Kirim hash ini ke Claude:\n${earlier()}`);
+else if (!P) show('Data deploy belum ada. Minta Claude menyiapkannya dulu.');
+else if (!fresh()) show('Harga di halaman ini sudah lebih dari dua jam. Minta Claude menyiapkan ulang.');
+
+const found = new Map();
+addEventListener('eip6963:announceProvider', ({ detail }) => found.set(detail.info.rdns, detail.provider));
+dispatchEvent(new Event('eip6963:requestProvider'));
+$('go').onclick = async () => {
+  const w = found.get('io.metamask') ?? [...found.values()][0] ?? window.ethereum;
+  let step = 'menyambung wallet', hash; $('go').disabled = true;
+  try {
+    if (!fresh()) throw new Error('Harga sudah lebih dari dua jam. Minta Claude menyiapkan ulang.');
+    if (!w) throw new Error('Tidak ada wallet di browser ini.');
+    const [from] = await w.request({ method: 'eth_requestAccounts' });
+    try { await w.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CHAIN }] }); }
+    catch (e) {
+      if (e.code !== 4902 && e.data?.originalError?.code !== 4902) throw e;
+      await w.request({ method: 'wallet_addEthereumChain', params: [{ chainId: CHAIN, chainName: 'Robinhood Chain', rpcUrls: ['https://rpc.mainnet.chain.robinhood.com'], nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, blockExplorerUrls: ['https://robinhoodchain.blockscout.com'] }] });
+    }
+    if (Number(await w.request({ method: 'eth_chainId' })) !== Number(CHAIN)) throw new Error('Wallet belum di Robinhood Chain mainnet.');
+    // This also runs the whole deployment once without sending it.
+    step = 'menghitung gas';
+    const gas = BigInt(await w.request({ method: 'eth_estimateGas', params: [{ from, data: P.data }] })) * 12n / 10n;
+    step = 'membaca harga gas';
+    const gasPrice = BigInt(await w.request({ method: 'eth_gasPrice' })) * 2n, cost = gas * gasPrice;
+    const eth = (v) => (Number(v) / 1e18).toFixed(6), have = BigInt(await w.request({ method: 'eth_getBalance', params: [from, 'latest'] }));
+    if (have < cost) throw new Error(`Wallet ${from} punya ${eth(have)} ETH. Siapkan minimal ${eth(cost)} ETH di Robinhood Chain.`);
+    show(`Biaya paling banyak ${eth(cost)} ETH. Setujui di wallet kamu…`);
+    step = 'mengirim transaksi';
+    hash = await w.request({ method: 'eth_sendTransaction', params: [{ from, data: P.data, value: '0x0', gasPrice: '0x' + gasPrice.toString(16), gas: '0x' + gas.toString(16) }] });
+    localStorage.setItem(KEY, hash);
+    show(`Terkirim: ${hash}\nMenunggu…`);
+    let r = null;
+    for (let i = 0; !r && i < 90; i++) { await new Promise((f) => setTimeout(f, 2000)); r = await w.request({ method: 'eth_getTransactionReceipt', params: [hash] }).catch(() => null); }
+    if (!r) throw new Error('Belum ada jawaban.');
+    if (Number(r.status) !== 1) throw new Error('Transaksi gagal. Tidak ada contract yang terpasang.');
+    show(`Berhasil. Jangan kirim uang dulu. Salin hash ini ke Claude untuk diperiksa:\n${hash}`);
+  } catch (e) {
+    show(e.code === 4001 ? 'Dibatalkan di wallet. Tidak ada yang terkirim.' : `Gagal saat ${step}.\n${e?.message ?? e}${hash ? `\nJangan deploy lagi. Kirim hash ini ke Claude: ${hash}` : ''}`);
+    if (!hash) $('go').disabled = false;
+  }
+};
+</script>
+</body>
+</html>

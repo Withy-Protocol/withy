@@ -1,0 +1,5 @@
+forge-std/=lib/forge-std/src/
+mldsa-solidity/=lib/mldsa-solidity/src/
+pq-verifier-interface/=lib/pq-verifier-interface/src/
+pq-verifiers/=lib/pq-verifiers/src/
+@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/

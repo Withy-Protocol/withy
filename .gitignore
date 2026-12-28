@@ -1,0 +1,16 @@
+node_modules/
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+.env
+.env.*
+*.keystore
+withy-key-*.json
+.wrangler/
+tools/web/dist/
+tools/web/setup/mainnet.js
+tools/web/config.local.js
+.claude/
+*.pem
+*.key

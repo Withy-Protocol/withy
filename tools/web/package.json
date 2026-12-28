@@ -1,0 +1,1 @@
+{"name":"withy-web-tools","private":true,"type":"module","scripts":{"build":"node build.mjs","serve":"node serve.mjs","test":"node test.mjs","test:mainnet":"node test-mainnet.mjs"},"dependencies":{"@noble/hashes":"2.5.1","@noble/post-quantum":"0.8.1","viem":"2.58.15"},"devDependencies":{"esbuild":"0.28.2"}}

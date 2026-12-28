@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withy testnet setup</title>
+<style>
+body { margin: 0; background: #0a0e13; color: #f2f6f9; font: 17px/1.5 Geist, Helvetica, Arial, sans-serif; }
+main { max-width: 620px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 20px; }
+h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 500; }
+p { margin: 0; color: #b7c5d1; }
+button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #6fc0ff; color: #0a0e13; font: inherit; font-weight: 600; align-self: flex-start; }
+button:disabled { opacity: .45; }
+#out { color: #f2f6f9; overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+<h1>Withy testnet setup</h1>
+<p>Halaman ini hanya ada di komputermu. Satu transaksi memasang semua contract Withy dengan token tiruan di Robinhood Chain Testnet (chain ID 46630).</p>
+<p>Pakai wallet khusus tes. Halaman ini menolak chain lain, dan contract-nya sendiri menolak mainnet.</p>
+<button id="go" type="button">Connect dan deploy</button>
+<p id="out" role="status"></p>
+</main>
+<script src="bytecode.js"></script>
+<script>
+const CHAIN = '0xb626', $ = (i) => document.getElementById(i), show = (t) => { $('out').textContent = t; };
+const found = new Map();
+addEventListener('eip6963:announceProvider', ({ detail }) => found.set(detail.info.rdns, detail.provider));
+dispatchEvent(new Event('eip6963:requestProvider'));
+$('go').onclick = async () => {
+  // MetaMask first, because Bitget Wallet refused the deployment. Otherwise whatever the browser has.
+  const w = found.get('io.metamask') ?? found.get('com.bitget.web3') ?? window.bitkeep?.ethereum ?? [...found.values()][0] ?? window.ethereum; let step = 'menyambung wallet'; $('go').disabled = true;
+  try {
+    if (!w) throw new Error('Tidak ada wallet di browser ini. Buka halaman ini di browser tempat wallet kamu terpasang.');
+    const [from] = await w.request({ method: 'eth_requestAccounts' });
+    try { await w.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CHAIN }] }); }
+    catch (e) {
+      if (e.code !== 4902 && e.data?.originalError?.code !== 4902) throw e;
+      await w.request({ method: 'wallet_addEthereumChain', params: [{ chainId: CHAIN, chainName: 'Robinhood Chain Testnet', rpcUrls: ['https://rpc.testnet.chain.robinhood.com'], nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, blockExplorerUrls: ['https://explorer.testnet.chain.robinhood.com'] }] });
+    }
+    if (Number(await w.request({ method: 'eth_chainId' })) !== Number(CHAIN)) throw new Error('Wallet belum di Robinhood Chain Testnet.');
+    if (BigInt(await w.request({ method: 'eth_getBalance', params: [from, 'latest'] })) === 0n) throw new Error(`Wallet ${from} belum punya ETH testnet.`);
+    show('Menghitung gas, lalu wallet kamu minta persetujuan…');
+    step = 'menghitung gas';
+    const gas = await w.request({ method: 'eth_estimateGas', params: [{ from, data: WITHY_BYTECODE }] });
+    // Some wallets have no fee data for a chain they do not know, so the fee is filled in here.
+    step = 'membaca harga gas';
+    const gasPrice = '0x' + (BigInt(await w.request({ method: 'eth_gasPrice' })) * 2n).toString(16);
+    step = 'mengirim transaksi';
+    const hash = await w.request({ method: 'eth_sendTransaction', params: [{ from, data: WITHY_BYTECODE, value: '0x0', gasPrice, gas: '0x' + (BigInt(gas) * 12n / 10n).toString(16) }] });
+    show(`Terkirim: ${hash}\nMenunggu…`);
+    let r = null;
+    for (let i = 0; !r && i < 90; i++) { await new Promise((f) => setTimeout(f, 2000)); r = await w.request({ method: 'eth_getTransactionReceipt', params: [hash] }); }
+    if (!r) throw new Error(`Belum ada jawaban. Jangan deploy lagi, kirim hash ini ke Claude: ${hash}`);
+    if (Number(r.status) !== 1) throw new Error(`Transaksi gagal: ${hash}`);
+    show(`Berhasil. Salin alamat ini ke Claude:\n${r.contractAddress}`);
+  } catch (e) { show(e.code === 4001 && step !== 'mengirim transaksi' ? 'Dibatalkan di wallet. Tidak ada yang terkirim.' : `Gagal saat ${step}.\n${e?.message ?? e}\nkode: ${e?.code ?? '-'}${e?.data ? '\n' + JSON.stringify(e.data).slice(0, 300) : ''}`); $('go').disabled = false; }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "withy-pq-tools",
+  "private": true,
+  "type": "module",
+  "scripts": { "vectors": "node make-vectors.mjs && node make-knot-vectors.mjs" },
+  "dependencies": { "@noble/hashes": "2.5.1", "@noble/post-quantum": "0.8.1" }
+}

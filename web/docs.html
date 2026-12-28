@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Withy docs</title>
+<meta name="description" content="How the Withy basket, the post-quantum lock and recovery work, and where the contracts are.">
+<meta name="theme-color" content="#0a0e13">
+<link rel="canonical" href="https://withyprotocol.xyz/docs">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Withy">
+<meta property="og:title" content="Withy docs">
+<meta property="og:description" content="How the Withy basket, the post-quantum lock and recovery work, and where the contracts are.">
+<meta property="og:url" content="https://withyprotocol.xyz/docs">
+<meta property="og:image" content="https://withyprotocol.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A woven vessel of light threads beside the words: Weave quantum stocks from the command line">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@withy_protocol">
+<meta name="twitter:title" content="Withy docs">
+<meta name="twitter:description" content="How the Withy basket, the post-quantum lock and recovery work, and where the contracts are.">
+<meta name="twitter:image" content="https://withyprotocol.xyz/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230a0e13%22/%3E%3Cg%20transform%3D%22translate%2821%2024%29%20scale%28.72%29%22%3E%3Cpath%20d%3D%22M39.14%20104.36L39.63%20105.09L40.20%20105.75L40.86%20106.33L41.58%20106.82L42.36%20107.21L43.19%20107.50L44.04%20107.68L44.92%20107.75L45.79%20107.70L46.65%20107.55L47.48%20107.28L48.27%20106.90L49.01%20106.43L49.68%20105.86L50.27%20105.22L50.77%20104.50L51.18%20103.72L77.02%2045.15L62.26%2045.15L45.21%2083.79L29.30%2045.15L14.70%2045.15L38.76%20103.57ZM88.23%2019.72L88.54%2018.90L88.73%2018.03L88.81%2017.15L88.77%2016.27L88.50%2014.98L88.18%2014.15L87.76%2013.38L87.23%2012.67L86.62%2012.03L85.94%2011.47L84.78%2010.82L83.95%2010.52L83.09%2010.33L81.77%2010.26L80.89%2010.35L80.04%2010.56L78.82%2011.08L78.07%2011.55L77.09%2012.43L76.29%2013.49L75.88%2014.28L71.22%2024.85L85.97%2024.85ZM16.47%2014.03L15.78%2012.90L15.19%2012.24L14.53%2011.65L13.80%2011.16L13.01%2010.77L12.17%2010.48L11.31%2010.31L9.98%2010.26L9.11%2010.38L8.26%2010.60L7.44%2010.94L6.67%2011.38L5.97%2011.92L5.35%2012.54L4.57%2013.61L4.02%2014.82L3.72%2016.10L3.68%2017.43L3.79%2018.30L4.02%2019.16L6.34%2024.85L20.94%2024.85Z%22%20fill%3D%22%23f2f6f9%22/%3E%3Cpath%20d%3D%22M69.01%20104.12L69.73%20105.22L70.32%20105.86L70.99%20106.43L71.73%20106.90L72.52%20107.28L73.35%20107.55L74.21%20107.70L75.08%20107.75L75.96%20107.68L76.81%20107.50L77.64%20107.21L78.42%20106.82L79.14%20106.33L80.10%20105.43L80.63%20104.73L81.06%20103.97L115.98%2019.16L116.21%2018.30L116.34%2016.99L116.21%2015.67L115.82%2014.40L115.19%2013.24L114.35%2012.22L113.69%2011.64L112.56%2010.94L111.32%2010.48L110.02%2010.26L108.69%2010.31L107.41%2010.61L106.20%2011.16L105.13%2011.93L104.22%2012.90L103.53%2014.03L74.79%2083.79L69.24%2071.21L61.86%2087.93ZM44.12%2014.28L43.47%2013.12L42.91%2012.43L41.93%2011.55L40.79%2010.88L39.54%2010.44L38.23%2010.26L36.91%2010.33L36.05%2010.52L34.82%2011.02L34.06%2011.47L33.06%2012.34L32.24%2013.38L31.82%2014.15L31.38%2015.40L31.20%2016.71L31.27%2018.03L31.46%2018.90L31.77%2019.72L50.76%2062.79L58.14%2046.07Z%22%20fill%3D%22%236fc0ff%22/%3E%3Cpath%20d%3D%22M116.88%2041.69L118.17%2041.39L119.38%2040.85L120.45%2040.07L121.36%2039.11L122.05%2037.99L122.52%2036.75L122.74%2035.44L122.74%2034.56L122.52%2033.25L122.05%2032.01L121.36%2030.89L120.45%2029.93L119.38%2029.15L118.17%2028.61L116.88%2028.31L115.93%2028.25L110.37%2041.75L116.00%2041.75ZM54.00%2028.25L59.95%2041.75L88.42%2041.75L93.98%2028.25ZM3.56%2028.26L2.68%2028.38L1.42%2028.76L0.62%2029.15L-0.45%2029.93L-1.07%2030.55L-1.85%2031.62L-2.24%2032.42L-2.62%2033.68L-2.75%2035.00L-2.69%2035.88L-2.39%2037.17L-1.85%2038.38L-1.36%2039.11L-0.45%2040.07L0.62%2040.85L1.42%2041.24L2.68%2041.62L4.00%2041.75L37.77%2041.75L32.00%2028.68L32.00%2028.25Z%22%20fill%3D%22%23f2f6f9%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0e13;color:#b7c5d1;font:17px/1.6 Geist,'Helvetica Neue',Arial,sans-serif}
+a{color:#f2f6f9;text-underline-offset:4px}:focus-visible{outline:2px solid #6fc0ff;outline-offset:3px;border-radius:4px}
+header{max-width:1520px;box-sizing:border-box;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px clamp(20px,3.4vw,48px)}
+header a{text-decoration:none}main{max-width:760px;margin:0 auto;padding:56px 20px 96px}
+h1{margin:0 0 20px;color:#f2f6f9;font-size:clamp(42px,6vw,64px);line-height:1;font-weight:500;letter-spacing:-.045em}
+h2{margin:64px 0 16px;color:#f2f6f9;font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-.03em}
+p{margin:0 0 16px;text-wrap:pretty}ul{margin:0 0 16px;padding-left:22px}li{margin-bottom:8px}strong{color:#f2f6f9;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:8px 0 20px}th{text-align:left;color:#f2f6f9;font-weight:500}td,th{padding:12px 16px 12px 0;border-bottom:1px solid #26323d;vertical-align:top}
+code,.mono{font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:#6fc0ff;white-space:nowrap}
+.addr{font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="Withy home" style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 22px; font-weight: 600; letter-spacing: -.03em"><svg viewBox="-4 8 128 102" aria-hidden="true" style="flex: none; width: 38px; height: 30px"><path d="M39.14 104.36L39.63 105.09L40.20 105.75L40.86 106.33L41.58 106.82L42.36 107.21L43.19 107.50L44.04 107.68L44.92 107.75L45.79 107.70L46.65 107.55L47.48 107.28L48.27 106.90L49.01 106.43L49.68 105.86L50.27 105.22L50.77 104.50L51.18 103.72L77.02 45.15L62.26 45.15L45.21 83.79L29.30 45.15L14.70 45.15L38.76 103.57ZM88.23 19.72L88.54 18.90L88.73 18.03L88.81 17.15L88.77 16.27L88.50 14.98L88.18 14.15L87.76 13.38L87.23 12.67L86.62 12.03L85.94 11.47L84.78 10.82L83.95 10.52L83.09 10.33L81.77 10.26L80.89 10.35L80.04 10.56L78.82 11.08L78.07 11.55L77.09 12.43L76.29 13.49L75.88 14.28L71.22 24.85L85.97 24.85ZM16.47 14.03L15.78 12.90L15.19 12.24L14.53 11.65L13.80 11.16L13.01 10.77L12.17 10.48L11.31 10.31L9.98 10.26L9.11 10.38L8.26 10.60L7.44 10.94L6.67 11.38L5.97 11.92L5.35 12.54L4.57 13.61L4.02 14.82L3.72 16.10L3.68 17.43L3.79 18.30L4.02 19.16L6.34 24.85L20.94 24.85Z" fill="#f2f6f9"></path><path d="M69.01 104.12L69.73 105.22L70.32 105.86L70.99 106.43L71.73 106.90L72.52 107.28L73.35 107.55L74.21 107.70L75.08 107.75L75.96 107.68L76.81 107.50L77.64 107.21L78.42 106.82L79.14 106.33L80.10 105.43L80.63 104.73L81.06 103.97L115.98 19.16L116.21 18.30L116.34 16.99L116.21 15.67L115.82 14.40L115.19 13.24L114.35 12.22L113.69 11.64L112.56 10.94L111.32 10.48L110.02 10.26L108.69 10.31L107.41 10.61L106.20 11.16L105.13 11.93L104.22 12.90L103.53 14.03L74.79 83.79L69.24 71.21L61.86 87.93ZM44.12 14.28L43.47 13.12L42.91 12.43L41.93 11.55L40.79 10.88L39.54 10.44L38.23 10.26L36.91 10.33L36.05 10.52L34.82 11.02L34.06 11.47L33.06 12.34L32.24 13.38L31.82 14.15L31.38 15.40L31.20 16.71L31.27 18.03L31.46 18.90L31.77 19.72L50.76 62.79L58.14 46.07Z" fill="#6fc0ff"></path><path d="M116.88 41.69L118.17 41.39L119.38 40.85L120.45 40.07L121.36 39.11L122.05 37.99L122.52 36.75L122.74 35.44L122.74 34.56L122.52 33.25L122.05 32.01L121.36 30.89L120.45 29.93L119.38 29.15L118.17 28.61L116.88 28.31L115.93 28.25L110.37 41.75L116.00 41.75ZM54.00 28.25L59.95 41.75L88.42 41.75L93.98 28.25ZM3.56 28.26L2.68 28.38L1.42 28.76L0.62 29.15L-0.45 29.93L-1.07 30.55L-1.85 31.62L-2.24 32.42L-2.62 33.68L-2.75 35.00L-2.69 35.88L-2.39 37.17L-1.85 38.38L-1.36 39.11L-0.45 40.07L0.62 40.85L1.42 41.24L2.68 41.62L4.00 41.75L37.77 41.75L32.00 28.68L32.00 28.25Z" fill="#f2f6f9"></path></svg>withy</a><a href="/" class="mono" style="display:inline-flex;align-items:center;min-height:44px">open terminal</a></header>
+<main>
+<h1>Docs</h1>
+<p>Withy puts five stocks into one basket token on Robinhood Chain, and lets you lock that token with a post-quantum key. You run it by typing commands.</p>
+<h2 id="basket">The basket</h2>
+<p>One basket token stands for a fixed amount of five Stock Tokens. These are the shares of value on the day the basket is deployed. After that they drift with prices.</p>
+<table><thead><tr><th>Stock</th><th>Company</th><th>Share</th></tr></thead><tbody><tr><td class="mono">NVDA</td><td>Nvidia</td><td>30%</td></tr><tr><td class="mono">GOOGL</td><td>Alphabet</td><td>25%</td></tr><tr><td class="mono">MSFT</td><td>Microsoft</td><td>20%</td></tr><tr><td class="mono">AMZN</td><td>Amazon</td><td>20%</td></tr><tr><td class="mono">IBM</td><td>IBM</td><td>5%</td></tr></tbody></table>
+<ul><li><strong>No owner.</strong> Nobody can upgrade, pause or rebalance the basket, and it takes no fee. Uniswap pools charge their own fee when you weave.</li><li><strong>You get the stocks back, not dollars.</strong> Redeem sends the five Stock Tokens to your wallet.</li><li><strong>There is a supply limit.</strong> It is set at deployment and cannot change.</li></ul>
+<h2 id="commands">Commands</h2>
+<table><tbody><tr><td><code>connect</code></td><td>Connects your browser wallet.</td></tr><tr><td><code>weave 250</code></td><td>Spends up to 250 USDG on all five stocks and mints basket tokens to your wallet.</td></tr><tr><td><code>tie</code></td><td>Makes two keys in your browser and moves your baskets into your own vault.</td></tr><tr><td><code>untie</code></td><td>Opens the vault with your wallet and your main key.</td></tr><tr><td><code>redeem</code></td><td>Burns basket tokens and sends the five Stock Tokens to you.</td></tr><tr><td><code>claim</code></td><td>Collects a stock that could not move, or was short, when you redeemed.</td></tr><tr><td><code>recover</code></td><td>Starts replacing a lost wallet or main key with your recovery key.</td></tr><tr><td><code>finish</code></td><td>Completes a recovery once its three days are over.</td></tr><tr><td><code>watch</code></td><td>Warns you in this browser when a recovery runs on a vault. Needs no wallet.</td></tr><tr><td><code>status</code></td><td>Shows what you hold and what is tied.</td></tr></tbody></table>
+<h2 id="tie">The post-quantum lock</h2>
+<p>Tie makes two keys in your browser. You save them as two encrypted files, each with its own passphrase. Withy never receives them.</p>
+<ul><li><strong>Main key, ML-DSA-65.</strong> Opening the vault takes your wallet and this key together.</li><li><strong>Recovery key, SLH-DSA-SHA2-128s.</strong> It can put a new wallet and a new main key in charge after a three-day wait.</li></ul>
+<p>Keep the two files in different places, and never next to their passphrases. If you lose both keys, nobody can open the vault, and that includes us.</p>
+<p>The lock protects the basket token in your vault. Robinhood Chain and the Stock Tokens have their own security.</p>
+<h2 id="recovery">If a key is lost or stolen</h2>
+<ul><li><strong>Lost main key or wallet:</strong> run <code>recover</code> with your recovery key, wait three days, then run <code>finish</code>.</li><li><strong>Stolen recovery key:</strong> a thief can start a recovery, but has to wait three days as well. Run <code>untie</code> before they are over, and never send anything to that vault again.</li><li><strong>To notice it in time,</strong> run <code>watch</code> in any browser and open this site every day or two.</li></ul>
+<h2 id="risks">Risks</h2>
+<ul><li><strong>The issuer of the Stock Tokens keeps control of them.</strong> It can pause transfers, block addresses and remove tokens, including those in the basket. Withy cannot prevent that.</li><li><strong>The contracts have no independent audit,</strong> and neither do the post-quantum libraries. They cannot be changed after deployment.</li><li><strong>Prices move.</strong> Pool prices can differ from the stock exchange, most of all for the smaller pools.</li><li><strong>Not for everyone.</strong> Stock Tokens may not be sold to U.S. persons or in several other countries. Check the rules where you live.</li></ul>
+<h2 id="contracts">Contracts</h2>
+<p id="network"></p>
+<table><tbody id="addresses"></tbody></table>
+<p>Withy will never ask for your seed phrase or private key, anywhere. Load your key files only in the terminal on withyprotocol.xyz.</p>
+<p>Updates: <a href="https://x.com/withy_protocol" target="_blank" rel="noopener noreferrer">@withy_protocol on X</a>.</p>
+<p>Independent project, not affiliated with Robinhood.</p>
+</main>
+<script src="config.js?v=86726e63e5"></script>
+<script src="docs.js?v=86726e63e5"></script>
+</body>
+</html>
