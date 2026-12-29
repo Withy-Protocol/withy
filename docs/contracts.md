@@ -12,15 +12,17 @@
 
 | | Address |
 | --- | --- |
-| Deployment | `0xcfa59d19E5248eF5FEBD26C43B364ac44182Ecf0` |
-| Basket contract (not the $WITHY coin) | `0xB1D55aC6B2A59ab8390BDdB1Fa625f18e88cdd4b` |
-| Router | `0x34054F6e87aF3Db4cfAf26F4A9854F762380c650` |
-| Vault factory | `0xc91f7bD3E6AFEe0e5bA8AbfB5A86F6732d564754` |
-| Vault code | `0xe68e8A4CfcC4Ad1baCC449961821775f86276c9F` |
-| ML-DSA verifier | `0x25A6af81e86F5f641b306c9942F963aD2b9cAB13` |
-| SLH-DSA verifier | `0x6B28fa4Bb99Dfc7C7A3a4a1f396cED5d7c4D8e16` |
+| Deployment | `0xA29bF356C39b99a1c3a1f12e412970c6EF5BE459` |
+| Basket contract (not the $WITHY coin) | `0x3340044f1DC14ad8280beb19822d25806345bec3` |
+| Router | `0x82662113E386D458c9a7982260C42B87887D399E` |
+| Vault factory | `0x061937dD1827d8E96AD6da388E35F2a9d4136AdE` |
+| Vault code | `0x3980F4bAcb98A47b512AE64cCbD79E9e68338bAB` |
+| ML-DSA verifier | `0x157818a59447Bf5903A427a4b808808B3eDf7fD2` |
+| SLH-DSA verifier | `0x3A7ED828A45D598fB4ECB36D4629033Cfc3605A9` |
 
-Deployed on 29 December 2026, with a limit of 50 baskets. Built with Solidity 0.8.37, EVM cancun, optimizer at 200 runs and `via_ir`.
+The basket token is Withy Quantum Basket (WQB). Deployed on 29 December 2026, with a limit of 50 baskets. Built with Solidity 0.8.37, EVM cancun, optimizer at 200 runs and `via_ir`.
+
+An earlier deployment from the same day, with the basket at `0xB1D55aC6B2A59ab8390BDdB1Fa625f18e88cdd4b`, is no longer used.
 
 ## Withy on Robinhood Chain Testnet (chain ID 46630)
 

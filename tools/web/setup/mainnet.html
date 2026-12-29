@@ -31,7 +31,7 @@ button:disabled { opacity: .45; }
 </main>
 <script src="mainnet.js"></script>
 <script>
-const CHAIN = '0x1237', KEY = 'withy:mainnet-deployment', P = window.WITHY_PLAN;
+const CHAIN = '0x1237', P = window.WITHY_PLAN, KEY = 'withy:mainnet-deployment' + (P ? ':' + P.symbol : ''); // One deployment for each ticker.
 const $ = (i) => document.getElementById(i), show = (t) => { $('out').textContent = t; };
 const row = (a, b) => { const r = $('plan').insertRow(); r.insertCell().textContent = a; r.insertCell().textContent = b; };
 const fresh = () => P && Date.now() - P.made < 2 * 3600e3;
