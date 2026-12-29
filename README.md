@@ -4,7 +4,7 @@ Five Stock Tokens in one basket token on Robinhood Chain, run from a terminal-st
 
 **Website:** https://withyprotocol.xyz · **Docs:** https://withyprotocol.xyz/docs · **X:** https://x.com/withy_protocol
 
-> **Status: testnet.** The website runs on Robinhood Chain Testnet with free test tokens. Nothing is deployed on mainnet yet. The contracts have no independent audit, and neither do the post-quantum libraries they use.
+> **Status: live on Robinhood Chain (chain ID 4663).** The website uses real USDG and real Stock Tokens. The basket token is `0xB1D55aC6B2A59ab8390BDdB1Fa625f18e88cdd4b`, limited to 50 baskets. All addresses are in [docs/contracts.md](docs/contracts.md).
 
 ## What it does
 
@@ -13,14 +13,14 @@ Five Stock Tokens in one basket token on Robinhood Chain, run from a terminal-st
 - `tie` moves basket tokens into your own vault. Opening it with `untie` takes your wallet and an ML-DSA-65 key together.
 - `recover` and `finish` replace a lost wallet or main key with an SLH-DSA recovery key, after a three-day wait.
 
-The basket has no owner, upgrade, pause or fee. The supply limit is set at deployment.
+The basket has no owner, upgrade, pause or fee. The supply limit was set at deployment: 50 baskets.
 
 ## Networks
 
 | Network | Chain ID | Used for | Configuration |
 | --- | --- | --- | --- |
-| Robinhood Chain | **4663** | Fork tests, and the mainnet build. Not deployed yet. | [`tools/web/mainnet.mjs`](tools/web/mainnet.mjs), [`MainnetDeployment.sol`](contracts/src/MainnetDeployment.sol) |
-| Robinhood Chain Testnet | 46630 | The live website | [`web/config.js`](web/config.js) |
+| Robinhood Chain | **4663** | The live website, and the fork tests | [`tools/web/mainnet.mjs`](tools/web/mainnet.mjs), [`MainnetDeployment.sol`](contracts/src/MainnetDeployment.sol) |
+| Robinhood Chain Testnet | 46630 | Trying changes with free test tokens | [`web/config.js`](web/config.js) |
 
 `MainnetDeployment` refuses to deploy on any chain other than 4663, and `TestnetDeployment` refuses to deploy on 4663. Addresses are in [docs/contracts.md](docs/contracts.md).
 
@@ -52,6 +52,7 @@ All contract tests, in PowerShell: `contracts/test-all.ps1`. It runs the groups 
 
 ## Risks
 
+- Tested, not yet independently audited. This includes the post-quantum libraries.
 - The issuer of the Stock Tokens can pause transfers, block addresses and remove tokens, including those in the basket. Withy cannot prevent that.
 - Contracts cannot be changed after deployment, so neither can a bug in them.
 - The lock protects the basket token in your vault. Robinhood Chain and the Stock Tokens have their own security.

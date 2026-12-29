@@ -29,5 +29,5 @@ export function mainnetContracts(deployment) {
 export const mainnetConfig = (deployment, rpc = RPC) => ({
   testnet: false, chainId: CHAIN_ID, chainName: 'Robinhood Chain', rpc, explorer: EXPLORER, deployment, contracts: mainnetContracts(deployment),
   pools: STOCKS.map((s) => s.pool), feeds: STOCKS.map((s) => s.feed), region: '/region',
-  note: 'Live on Robinhood Chain. The contracts are not audited, so start small.',
+  note: 'Live on Robinhood Chain. Five stocks, one token.',
 });

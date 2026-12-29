@@ -45,7 +45,7 @@ code,.mono{font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-s
 <h2 id="basket">The basket</h2>
 <p>One basket token stands for a fixed amount of five Stock Tokens. These are the shares of value on the day the basket is deployed. After that they drift with prices.</p>
 <table><thead><tr><th>Stock</th><th>Company</th><th>Share</th></tr></thead><tbody><tr><td class="mono">NVDA</td><td>Nvidia</td><td>30%</td></tr><tr><td class="mono">GOOGL</td><td>Alphabet</td><td>25%</td></tr><tr><td class="mono">MSFT</td><td>Microsoft</td><td>20%</td></tr><tr><td class="mono">AMZN</td><td>Amazon</td><td>20%</td></tr><tr><td class="mono">IBM</td><td>IBM</td><td>5%</td></tr></tbody></table>
-<ul><li><strong>No owner.</strong> Nobody can upgrade, pause or rebalance the basket, and it takes no fee. Uniswap pools charge their own fee when you weave.</li><li><strong>You get the stocks back, not dollars.</strong> Redeem sends the five Stock Tokens to your wallet.</li><li><strong>There is a supply limit.</strong> It is set at deployment and cannot change.</li></ul>
+<ul><li><strong>No owner.</strong> Nobody can upgrade, pause or rebalance the basket, and it takes no fee. Uniswap pools charge their own fee when you weave.</li><li><strong>You get the stocks themselves back.</strong> Redeem sends the five Stock Tokens to your wallet.</li><li><strong>There is a supply limit.</strong> It is set at deployment and cannot change.</li></ul>
 <h2 id="commands">Commands</h2>
 <table><tbody><tr><td><code>connect</code></td><td>Connects your browser wallet.</td></tr><tr><td><code>weave 250</code></td><td>Spends up to 250 USDG on all five stocks and mints basket tokens to your wallet.</td></tr><tr><td><code>tie</code></td><td>Makes two keys in your browser and moves your baskets into your own vault.</td></tr><tr><td><code>untie</code></td><td>Opens the vault with your wallet and your main key.</td></tr><tr><td><code>redeem</code></td><td>Burns basket tokens and sends the five Stock Tokens to you.</td></tr><tr><td><code>claim</code></td><td>Collects a stock that could not move, or was short, when you redeemed.</td></tr><tr><td><code>recover</code></td><td>Starts replacing a lost wallet or main key with your recovery key.</td></tr><tr><td><code>finish</code></td><td>Completes a recovery once its three days are over.</td></tr><tr><td><code>watch</code></td><td>Warns you in this browser when a recovery runs on a vault. Needs no wallet.</td></tr><tr><td><code>status</code></td><td>Shows what you hold and what is tied.</td></tr></tbody></table>
 <h2 id="tie">The post-quantum lock</h2>
@@ -56,7 +56,7 @@ code,.mono{font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-s
 <h2 id="recovery">If a key is lost or stolen</h2>
 <ul><li><strong>Lost main key or wallet:</strong> run <code>recover</code> with your recovery key, wait three days, then run <code>finish</code>.</li><li><strong>Stolen recovery key:</strong> a thief can start a recovery, but has to wait three days as well. Run <code>untie</code> before they are over, and never send anything to that vault again.</li><li><strong>To notice it in time,</strong> run <code>watch</code> in any browser and open this site every day or two.</li></ul>
 <h2 id="risks">Risks</h2>
-<ul><li><strong>The issuer of the Stock Tokens keeps control of them.</strong> It can pause transfers, block addresses and remove tokens, including those in the basket. Withy cannot prevent that.</li><li><strong>The contracts have no independent audit,</strong> and neither do the post-quantum libraries. They cannot be changed after deployment.</li><li><strong>Prices move.</strong> Pool prices can differ from the stock exchange, most of all for the smaller pools.</li><li><strong>Not for everyone.</strong> Stock Tokens may not be sold to U.S. persons or in several other countries. Check the rules where you live.</li></ul>
+<ul><li><strong>The issuer of the Stock Tokens keeps control of them.</strong> It can pause transfers, block addresses and remove tokens, including those in the basket. Withy cannot prevent that.</li><li><strong>Tested, not yet independently audited.</strong> This includes the post-quantum libraries. The code is public, and nobody can change the contracts after deployment.</li><li><strong>Prices move.</strong> Pool prices can differ from the stock exchange, most of all for the smaller pools.</li><li><strong>Where it is available.</strong> Stock Tokens may not be sold to U.S. persons or in several other countries. Check the rules where you live.</li></ul>
 <h2 id="contracts">Contracts</h2>
 <p id="network"></p>
 <table><tbody id="addresses"></tbody></table>
@@ -64,7 +64,7 @@ code,.mono{font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-s
 <p>Updates: <a href="https://x.com/withy_protocol" target="_blank" rel="noopener noreferrer">@withy_protocol on X</a>.</p>
 <p>Independent project, not affiliated with Robinhood.</p>
 </main>
-<script src="config.js?v=86726e63e5"></script>
-<script src="docs.js?v=86726e63e5"></script>
+<script src="config.js?v=1fb392c02f"></script>
+<script src="docs.js?v=1fb392c02f"></script>
 </body>
 </html>

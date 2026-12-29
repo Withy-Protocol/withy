@@ -47,7 +47,8 @@ const STOCKS = [['NVDA', 'Nvidia', 30], ['GOOGL', 'Alphabet', 25], ['MSFT', 'Mic
 const BANDS = [4,0,0,0,3,0,0,0,0,3,1,1,1,1,3,1,1,1,0,2,2,3,2,2,3,2,4]; // which stock each band of the vessel belongs to
 const INK = { c: '#6fc0ff', o: '#b7c5d1', e: '#ffffff' };                  // command, output, emphasis
 const st = { tied: false, has: true, focus: -1, lock: 0, weave: 1, goal: 1, spin: .2, time: 0, see: {} };
-let live = null, liveChips = null;
+let live = null, liveChips = null, unreachable = false;
+const UNREACHABLE = ["Can't reach Robinhood Chain right now.", 'Try again in a moment.']; // Two lines, so that a phone shows all of it.
 let log = [['demo shell, no wallet needed', 'o'], ['$ weave 250', 'c'], ['250 USDG in, 5 Stock Tokens bought', 'o'], ['2.5 baskets minted', 'o'], ['type tie to lock it', 'e']];
 
 function el(tag, text, css) { const n = document.createElement(tag); n.textContent = text; n.style.cssText = css; return n; }
@@ -62,6 +63,7 @@ function run(raw) {
   const s = raw.trim().replace(/^\$\s*/, ''); if (!s) return;
   const [c, a] = s.toLowerCase().split(/\s+/), say = (t, k) => log.push([t, k || 'o']), i = STOCKS.findIndex((x) => x[0].toLowerCase() === (a || c) || x[1].toLowerCase() === (a || c));
   log.push(['$ ' + s, 'c']);
+  if (unreachable) { UNREACHABLE.forEach((t) => say(t, 'e')); log = log.slice(-30); render(); return; } // Never a demo result on mainnet.
   if (live && live.has(c)) { live.run(c, a); render(); return; }
   // Until withy.js has loaded, never let the demo answer for a command that would move something.
   if (!live && liveChips && c !== 'help' && c !== 'story') { log.push(['still connecting, try again in a moment', 'o']); log = log.slice(-30); render(); return; }
@@ -111,7 +113,10 @@ if (cfg) {
     say, render, chips: (c) => { liveChips = c; render(); }, wallet: (t) => { $('connect').textContent = t; },
     vessel: ({ tied, has }) => { st.tied = tied; st.has = has; st.goal = has ? 1 : 0; render(); }, weave: () => { st.has = true; st.weave = 0; st.goal = 1; },
   })).then((l) => { live = l; say(cfg.testnet ? 'free test tokens, run faucet' : 'live on ' + cfg.chainName); say('run connect to start', 'e'); })
-    .catch(() => { liveChips = null; $('mode').textContent = 'The network is not reachable, so this is the demo. Nothing you type moves anything.'; say('network not reachable, demo only', 'e'); });
+    .catch(() => {
+      if (!cfg.testnet) { unreachable = true; $('mode').textContent = UNREACHABLE.join(' '); log = UNREACHABLE.map((t) => [t, 'e']); render(); return; }
+      liveChips = null; $('mode').textContent = 'The network is not reachable, so this is the demo. Nothing you type moves anything.'; say('network not reachable, demo only', 'e');
+    });
 }
 requestAnimationFrame(function tick(t) {
   requestAnimationFrame(tick); if (t - last < 33) return; const dt = Math.min(.1, (t - last) / 1000), still = calm.matches, goal = st.tied ? 1 : 0; last = t; let dirty = false;

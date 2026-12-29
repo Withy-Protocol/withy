@@ -60,7 +60,7 @@ export function buildSite(config, dir) {
   assert.ok(old, 'the question about starting has changed');
   const { basket } = config.contracts, launched = swap(swap(page, 'Live on testnet. Try it with free test tokens.', config.note), '</span> contract address goes here at launch</p>',
     `</span> basket token: <a href="${config.explorer}/address/${basket}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere">${basket}</a></p>`);
-  writeFileSync(new URL('index.html', dir), swap(launched, old[0], `<p${old[1]}>A browser wallet on Robinhood Chain (chain ID 4663), USDG to pay for the stocks and a little ETH for gas. This is real money and the contracts have not been audited, so only use an amount you can afford to lose. Stock Tokens may not be sold to U.S. persons or in several other countries, so weaving is closed there. Check the rules where you live as well. Untie, redeem, claim and recover work from everywhere.</p>`));
+  writeFileSync(new URL('index.html', dir), swap(launched, old[0], `<p${old[1]}>A browser wallet on Robinhood Chain (chain ID 4663), USDG to pay for the stocks and a little ETH for gas. You choose the amount. Stock Tokens may not be sold to U.S. persons or in several other countries, so weaving is closed there. Check the rules where you live as well. Untie, redeem, claim and recover work from everywhere.</p>`));
   stamp(dir);
 }
 

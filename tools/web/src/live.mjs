@@ -178,7 +178,7 @@ export async function boot(config, ui) {
         text('Your browser makes a main key and a recovery key. Opening the vault takes your wallet and the main key together. The recovery key can replace both after a three-day wait, so guard it just as well.'),
         warning('Lose your main key and your recovery key and nobody can open this vault. Not even us.'),
         text('Give each key its own passphrase. Then a stolen passphrase opens only one of the files.'),
-        el('a', 'color:#f2f6f9;text-decoration:underline;text-underline-offset:4px;justify-self:start;align-self:flex-start', { href: '/#audit', target: '_blank', rel: 'noopener' }, 'How has Withy been tested?'), ...pass.main.nodes, ...pass.recovery.nodes],
+        el('a', 'color:#f2f6f9;text-decoration:underline;text-underline-offset:4px;justify-self:start;align-self:flex-start', { href: '/docs#risks', target: '_blank', rel: 'noopener' }, 'Read how the lock works'), ...pass.main.nodes, ...pass.recovery.nodes],
       action: 'Make my keys',
       run: async () => {
         const phrase = { main: pass.main.value(), recovery: pass.recovery.value() }, seeds = { main: newSeed('main'), recovery: newSeed('recovery') };
@@ -330,7 +330,7 @@ export async function boot(config, ui) {
     await step({
       title: 'Before you weave', action: 'Continue', ready: () => box.checked, run: async () => {},
       body: [text('Stock Tokens may not be sold to U.S. persons, wherever they are, or to people in the United States, Canada, the United Kingdom, Switzerland, the United Arab Emirates, Belarus, Cuba, Iran, Myanmar, North Korea, Russia, South Sudan, Sudan, Syria, Ukraine or Venezuela. Your own country may have rules as well.'),
-        warning('The issuer can freeze or remove Stock Tokens, also those inside the basket. The contracts have not been audited. You can lose everything you put in.'),
+        warning('Withy is tested and open source, with no independent audit yet. The issuer can freeze or remove Stock Tokens, also those inside the basket. Start with a small amount.'),
         el('label', 'display:flex;gap:12px;font-weight:500', { htmlFor: box.id }, box, el('span', '', {}, 'I am 18 or older, none of these restrictions apply to me, and I accept the risk'))],
     });
     eligible = true;
