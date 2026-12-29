@@ -4,7 +4,7 @@ Five Stock Tokens in one basket token on Robinhood Chain, run from a terminal-st
 
 **Website:** https://withyprotocol.xyz · **Docs:** https://withyprotocol.xyz/docs · **X:** https://x.com/withy_protocol
 
-> **Status: live on Robinhood Chain (chain ID 4663).** The website uses real USDG and real Stock Tokens. The basket token is `0xB1D55aC6B2A59ab8390BDdB1Fa625f18e88cdd4b`, limited to 50 baskets. All addresses are in [docs/contracts.md](docs/contracts.md).
+> **Status: live on Robinhood Chain (chain ID 4663).** The website uses real USDG and real Stock Tokens. The supply is limited to 50 baskets. The $WITHY coin has not launched yet. Contract addresses are in [docs/contracts.md](docs/contracts.md).
 
 ## What it does
 

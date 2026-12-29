@@ -51,9 +51,9 @@ try {
   await test('the mainnet site points at mainnet only', async () => {
     const dir = new URL('dist/test/', import.meta.url); buildSite(config, dir);
     const all = ['index.html', 'config.js', '_headers', 'docs.html'].map((f) => readFileSync(new URL(f, dir), 'utf8')).join('\n');
-    assert.ok(!/testnet\.chain|46630|free test tokens|goes here/i.test(all));
+    assert.ok(!/testnet\.chain|46630|free test tokens/i.test(all));
     const version = (u) => { const v = readFileSync(new URL('index.html', u), 'utf8').match(/\?v=\w+/g); assert.equal(v.length, 2); assert.equal(v[0], v[1]); return v[0]; };
-    assert.notEqual(version(dir), version(new URL('../../web/', import.meta.url)), 'returning visitors would keep the testnet scripts'); assert.ok(readFileSync(new URL('index.html', dir), 'utf8').includes(`/address/${config.contracts.basket}`)); assert.ok(existsSync(new URL('withy.js', dir)) && existsSync(new URL('og.png', dir))); rmSync(dir, { recursive: true });
+    assert.notEqual(version(dir), version(new URL('../../web/', import.meta.url)), 'returning visitors would keep the testnet scripts'); const home = readFileSync(new URL('index.html', dir), 'utf8'); assert.ok(!/0x[0-9a-f]{40}/i.test(home), 'the home page must not show a contract address'); assert.ok(home.includes('$WITHY</span> contract address goes here at launch</p>')); assert.ok(readFileSync(new URL('docs.js', dir), 'utf8').includes('Basket contract (not the $WITHY coin)')); assert.ok(existsSync(new URL('withy.js', dir)) && existsSync(new URL('og.png', dir))); rmSync(dir, { recursive: true });
   });
 
   await test('buying is closed in every listed region and where the place is unknown', async () => {

@@ -13,7 +13,7 @@
 | | Address |
 | --- | --- |
 | Deployment | `0xcfa59d19E5248eF5FEBD26C43B364ac44182Ecf0` |
-| Basket token (WITHY) | `0xB1D55aC6B2A59ab8390BDdB1Fa625f18e88cdd4b` |
+| Basket contract (not the $WITHY coin) | `0xB1D55aC6B2A59ab8390BDdB1Fa625f18e88cdd4b` |
 | Router | `0x34054F6e87aF3Db4cfAf26F4A9854F762380c650` |
 | Vault factory | `0xc91f7bD3E6AFEe0e5bA8AbfB5A86F6732d564754` |
 | Vault code | `0xe68e8A4CfcC4Ad1baCC449961821775f86276c9F` |

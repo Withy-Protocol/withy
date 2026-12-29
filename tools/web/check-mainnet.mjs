@@ -58,8 +58,8 @@ export function buildSite(config, dir) {
   writeFileSync(new URL('_headers', dir), swap(text('_headers'), 'https://rpc.testnet.chain.robinhood.com', new URL(config.rpc).origin));
   const page = text('index.html'), old = /<p([^>]*)>This version runs on Robinhood Chain Testnet[\s\S]*?<\/p>/.exec(page);
   assert.ok(old, 'the question about starting has changed');
-  const { basket } = config.contracts, launched = swap(swap(page, 'Live on testnet. Try it with free test tokens.', config.note), '</span> contract address goes here at launch</p>',
-    `</span> basket token: <a href="${config.explorer}/address/${basket}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere">${basket}</a></p>`);
+  // The $WITHY line stays as it is in web/index.html. Its address comes from the owner only, never from the deployment.
+  const launched = swap(page, 'Live on testnet. Try it with free test tokens.', config.note);
   writeFileSync(new URL('index.html', dir), swap(launched, old[0], `<p${old[1]}>A browser wallet on Robinhood Chain (chain ID 4663), USDG to pay for the stocks and a little ETH for gas. You choose the amount. Stock Tokens may not be sold to U.S. persons or in several other countries, so weaving is closed there. Check the rules where you live as well. Untie, redeem, claim and recover work from everywhere.</p>`));
   stamp(dir);
 }
